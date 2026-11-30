@@ -31,14 +31,14 @@ void on_mouse(int action, int x, int y, int flags, void* userdata) {
 }
 
 
-std::optional<cv::Rect> calibrate() {
+std::optional<cv::Rect> calibrate(const int cam_number) {
 	// initialization
 	cv::Mat frame;
 	cv::VideoCapture cap;
 	cv::namedWindow("Calibration");
 	Drag drag;
 	cv::Scalar green(0, 255, 0);
-	cap.open(0);
+	cap.open(cam_number);
 
 	if (!cap.isOpened()) {
 		std::cerr << "Unable to open camera\n";

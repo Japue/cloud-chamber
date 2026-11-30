@@ -1,13 +1,16 @@
 #include <opencv2/core.hpp>
 #include <opencv2/videoio.hpp>
 #include <opencv2/highgui.hpp>
+#include <opencv2/imgproc/imgproc.hpp>
 #include <iostream>
 
 #include "calibration.h"
 
 int main(int argc, char* argv[]) {
+	const int cam_number = std::stoi(argv[1]);
+
 	// calibration
-	std::optional<cv::Rect> rect = calibrate();
+	std::optional<cv::Rect> rect = calibrate(cam_number);
 	if (!rect) {
 		std::cerr << "calibration failed \n";
 		return -1;
@@ -18,7 +21,7 @@ int main(int argc, char* argv[]) {
 	// initialization
 	cv::Mat frame;
 	cv::VideoCapture cap;
-	cap.open(0);
+	cap.open(cam_number);
 	cv::namedWindow("Feed");
 
 	if (!cap.isOpened()) {
@@ -37,7 +40,9 @@ int main(int argc, char* argv[]) {
     	}
 
 		cv::Mat cropped = frame(row_range, col_range);
-		cv::imshow("Feed", cropped);
+		cv::Mat gray;
+		cv::cvtColor(cropped, gray, cv::COLOR_BGR2GRAY);
+		cv::imshow("Feed", gray);
 
 		// event handling
 		k = cv::waitKey(5);
