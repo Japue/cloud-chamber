@@ -10,6 +10,7 @@ include_directories( ${OpenCV_INCLUDE_DIRS} )
 
 add_executable(main main.cpp
 	calibration.cpp
+	output.cpp
 )
 
 target_link_libraries( main ${OpenCV_LIBS} )

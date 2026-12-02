@@ -31,7 +31,7 @@ void on_mouse(int action, int x, int y, int flags, void* userdata) {
 }
 
 
-std::optional<cv::Rect> calibrate(const int cam_number) {
+std::optional<cv::Rect> calibrate(const int cam_number, const int thickness) {
 	// initialization
 	cv::Mat frame;
 	cv::VideoCapture cap;
@@ -62,9 +62,9 @@ std::optional<cv::Rect> calibrate(const int cam_number) {
 
 		//retangle while dragging and one case where we use the result
 		if (drag.dragging) {
-			cv::rectangle(frame, drag.start, drag.current, green, 2);
+			cv::rectangle(frame, drag.start, drag.current, green, thickness);
 		} else if (!drag.rect.empty()) {
-			cv::rectangle(frame, drag.rect, green, 2);
+			cv::rectangle(frame, drag.rect, green, thickness);
 		}
 
 		cv::imshow("Calibration", frame);
